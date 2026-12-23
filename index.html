@@ -77,16 +77,16 @@ img{max-width:100%}
 <div style="max-width:1120px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h2 style="margin:0;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:700;font-size:34px;line-height:1.4">施工実績</h2>
-<p style="margin:0;color:#3C4642">原状回復・空室対策・共用部で絞り込めます。下の8件は、ビフォーアフターの写真と文章を入れるための枠です。</p>
+<p style="margin:0;color:#3C4642">原状回復・空室対策・共用部で絞り込めます。1件目は写真入りの試験掲載です。残りの7件は、写真と文章を入れるための枠です。</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <button type="button" class="chip" data-f="all" aria-pressed="true">すべて</button><button type="button" class="chip" data-f="restore" aria-pressed="false">原状回復</button><button type="button" class="chip" data-f="vacancy" aria-pressed="false">空室対策</button><button type="button" class="chip" data-f="common" aria-pressed="false">共用部・その他</button>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px">
 
-<article data-cat="restore" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px">
-<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DCE1DB;color:#4F5A55;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:3px">施工写真</div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-size:12px;font-weight:700;color:#2B6B5E">原状回復</span><h3 style="margin:0;font-size:17px;line-height:1.5">[物件名・間取り・施工内容]</h3><p style="margin:0;font-size:13px;line-height:1.7;color:#5A645F">工期・費用・一言コメント</p></div>
+<article data-cat="vacancy" class="case" tabindex="0" role="button" aria-label="施工事例を開く" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px;cursor:pointer">
+<div style="position:relative"><img src="images/case1/room-a.jpg" alt="全面改装後の居室" width="1000" height="750" loading="lazy" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;border-radius:3px"><span style="position:absolute;left:8px;bottom:8px;background:rgba(31,38,35,.85);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:.04em">BEFORE / AFTER を見る</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-size:12px;font-weight:700;color:#2B6B5E">空室対策</span><h3 style="margin:0;font-size:17px;line-height:1.5">2DK → 1LDK 全面改装</h3><p style="margin:0;font-size:13px;line-height:1.7;color:#5A645F">間取りを変更し、浴室・トイレ・洗面・キッチン・居室を一新しました。</p></div>
 </article>
 
 <article data-cat="vacancy" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px">
@@ -243,6 +243,18 @@ img{max-width:100%}
 
 </div>
 
+
+<dialog id="case-dlg" style="border:0;border-radius:8px;padding:0;width:min(960px,94vw);max-height:92vh;overflow:auto;color:#1F2623;font-family:inherit">
+<div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><div style="font-size:12px;font-weight:700;color:#2B6B5E">空室対策</div><div style="font-size:20px;font-weight:700;line-height:1.5">2DK → 1LDK 全面改装</div></div><button type="button" id="case-close" style="border:1px solid #D5DAD3;background:#fff;border-radius:4px;padding:8px 14px;font-size:14px;cursor:pointer">閉じる</button></div>
+<div id="case-tabs" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+<figure style="margin:0"><figcaption style="font-size:13px;font-weight:700;color:#5A645F;margin-bottom:6px">施工前</figcaption><img id="case-b" alt="施工前" style="display:block;width:100%;border-radius:4px;background:#fff"></figure>
+<figure style="margin:0"><figcaption style="font-size:13px;font-weight:700;color:#2B6B5E;margin-bottom:6px">施工後</figcaption><img id="case-a" alt="施工後" style="display:block;width:100%;border-radius:4px;background:#fff"></figure>
+</div>
+<p style="margin:0;font-size:12px;color:#5A645F">※試験掲載です。工期・費用などの説明文は、あとから入れます。</p>
+</div>
+</dialog>
 <script>
 (function(){
   var chips=document.querySelectorAll('.chip'),cards=document.querySelectorAll('article[data-cat]');
@@ -251,6 +263,24 @@ img{max-width:100%}
     chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false');});
     cards.forEach(function(a){a.style.display=(f==='all'||a.getAttribute('data-cat')===f)?'':'none';});
   });});
+})();
+
+(function(){
+  var items=[['間取り図','plan'],['浴室','bath'],['トイレ','toilet'],['洗面','wash'],['キッチン','kitchen'],['居室','room']];
+  var dlg=document.getElementById('case-dlg'),tabs=document.getElementById('case-tabs'),ib=document.getElementById('case-b'),ia=document.getElementById('case-a'),card=document.querySelector('.case');
+  if(!dlg||!card)return;
+  function show(k){
+    ib.src='images/case1/'+k+'-b.jpg';ia.src='images/case1/'+k+'-a.jpg';
+    Array.prototype.forEach.call(tabs.children,function(b){var on=b.getAttribute('data-k')===k;b.style.background=on?'#2B6B5E':'#fff';b.style.color=on?'#fff':'#1F2623';});
+  }
+  items.forEach(function(it){var b=document.createElement('button');b.type='button';b.textContent=it[0];b.setAttribute('data-k',it[1]);
+    b.style.cssText='border:1px solid #2B6B5E;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:inherit';
+    b.addEventListener('click',function(){show(it[1]);});tabs.appendChild(b);});
+  function open(){show('plan');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+  card.addEventListener('click',open);
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+  document.getElementById('case-close').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 })();
 </script>
 </body>
