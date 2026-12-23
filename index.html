@@ -87,7 +87,7 @@ img{max-width:100%}
 <div style="max-width:1120px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;flex-direction:column;gap:8px">
 <h2 style="margin:0;font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif;font-weight:700;font-size:34px;line-height:1.4">施工実績</h2>
-<p style="margin:0;color:#3C4642">原状回復・空室対策・共用部で絞り込めます。1〜3件目は写真入りの試験掲載です。残りの5件は、写真と文章を入れるための枠です。</p>
+<p style="margin:0;color:#3C4642">原状回復・空室対策・共用部で絞り込めます。1〜4件目は写真入りの試験掲載です。残りの4件は、写真と文章を入れるための枠です。</p>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
 <button type="button" class="chip" data-f="all" aria-pressed="true">すべて</button><button type="button" class="chip" data-f="restore" aria-pressed="false">原状回復</button><button type="button" class="chip" data-f="vacancy" aria-pressed="false">空室対策</button><button type="button" class="chip" data-f="common" aria-pressed="false">共用部・その他</button>
@@ -109,9 +109,9 @@ img{max-width:100%}
 <div style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-size:12px;font-weight:700;color:#2B6B5E">空室対策 / 東区</span><h3 style="margin:0;font-size:17px;line-height:1.5">内装リフォーム（床・クロス・収納）</h3><p style="margin:0;font-size:13px;line-height:1.7;color:#5A645F">床とアクセントクロス、浴室の壁を一新し、可動棚を設けました。</p></div>
 </article>
 
-<article data-cat="common" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px">
-<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:#DCE1DB;color:#4F5A55;display:flex;align-items:center;justify-content:center;font-size:13px;border-radius:3px">施工写真</div>
-<div style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-size:12px;font-weight:700;color:#2B6B5E">共用部・その他</span><h3 style="margin:0;font-size:17px;line-height:1.5">[物件名・間取り・施工内容]</h3><p style="margin:0;font-size:13px;line-height:1.7;color:#5A645F">工期・費用・一言コメント</p></div>
+<article data-cat="common" class="case" data-case="case4" tabindex="0" role="button" aria-label="施工事例を開く" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px;cursor:pointer">
+<div style="position:relative"><img src="images/case4/card.jpg" alt="外壁塗装後の建物外観" width="1000" height="750" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:4 / 3;object-fit:cover;border-radius:3px"><span style="position:absolute;left:8px;bottom:8px;background:rgba(31,38,35,.85);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:3px;letter-spacing:.04em">施工後の写真を見る</span></div>
+<div style="display:flex;flex-direction:column;gap:4px;padding:0 6px"><span style="font-size:12px;font-weight:700;color:#2B6B5E">共用部・その他 / 中区</span><h3 style="margin:0;font-size:17px;line-height:1.5">外壁塗装工事</h3><p style="margin:0;font-size:13px;line-height:1.7;color:#5A645F">ビルの外壁を塗り替えました。</p></div>
 </article>
 
 <article data-cat="restore" style="display:flex;flex-direction:column;gap:12px;background:#F5F6F3;border:1px solid #D5DAD3;border-radius:6px;padding:10px 10px 18px">
@@ -279,7 +279,8 @@ img{max-width:100%}
   var CASES={
     case1:{dir:'case1',cat:'空室対策 / 中区',title:'2DK → 1LDK 全面改装',tabs:[['間取り図','plan',1,1],['浴室','bath',1,1],['洗面','wash',1,1],['DK・LDK①','ldk1',1,1],['DK・LDK②','ldk2',1,1],['居室','room',1,1]]},
     case2:{dir:'case2',cat:'空室対策 / 西区',title:'1K 全面リフォーム',tabs:[['間取り図','plan',0,1],['居室','room',1,1],['キッチン','kitchen',1,1],['洗面','wash',1,1],['浴室','bath',1,1],['トイレ','toilet',1,1]]},
-    case3:{dir:'case3',cat:'空室対策 / 東区',title:'内装リフォーム（床・クロス・収納）',tabs:[['角部屋','corner',1,1],['居室','room',1,1],['浴室','bath',1,1],['玄関・廊下','hall',1,1],['可動棚','shelf',0,1]]}
+    case3:{dir:'case3',cat:'空室対策 / 東区',title:'内装リフォーム（床・クロス・収納）',tabs:[['角部屋','corner',1,1],['居室','room',1,1],['浴室','bath',1,1],['玄関・廊下','hall',1,1],['可動棚','shelf',0,1]]},
+    case4:{dir:'case4',cat:'共用部・その他 / 中区',title:'外壁塗装工事',tabs:[['外観','front',0,1],['屋上まわり','roof',0,1],['壁面','wall',0,1],['バルコニー側','balcony',0,1]]}
   };
   var dlg=document.getElementById('case-dlg'),tabs=document.getElementById('case-tabs'),ib=document.getElementById('case-b'),ia=document.getElementById('case-a'),fb=document.getElementById('case-fb'),grid=document.getElementById('case-grid');
   if(!dlg)return;
